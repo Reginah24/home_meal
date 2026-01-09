@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Family Meal Planner</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Family Meal Planner</h1>
+      <p>Plan diverse meals, avoid repeats, and save your schedule.</p>
+    </header>
+
+    <main class="container">
+      <section class="panel" aria-labelledby="add-dish-title">
+        <div class="panel-head">
+          <h2 id="add-dish-title">Add Dishes</h2>
+        </div>
+        <form id="dishForm" class="grid-forms" autocomplete="off">
+          <label>
+            <span>Dish name</span>
+            <input id="dishName" type="text" placeholder="e.g., Spaghetti Bolognese" required />
+          </label>
+          <label>
+            <span>Category (optional)</span>
+            <input id="dishCategory" list="categoryList" type="text" placeholder="e.g., Pasta" />
+            <datalist id="categoryList">
+              <option value="Pasta"></option>
+              <option value="Rice"></option>
+              <option value="Vegetarian"></option>
+              <option value="Chicken"></option>
+              <option value="Beef"></option>
+              <option value="Fish"></option>
+              <option value="Soup"></option>
+              <option value="Salad"></option>
+            </datalist>
+          </label>
+          <fieldset class="meal-types">
+            <legend>Suitable for</legend>
+            <label><input type="checkbox" name="mt" value="breakfast" /> Breakfast</label>
+            <label><input type="checkbox" name="mt" value="lunch" /> Lunch</label>
+            <label><input type="checkbox" name="mt" value="dinner" checked /> Dinner</label>
+          </fieldset>
+          <button type="submit" class="btn primary">Add Dish</button>
+        </form>
+        <div id="dishList" class="chips" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="settings-title">
+        <div class="panel-head">
+          <h2 id="settings-title">Planner Settings</h2>
+        </div>
+        <div class="grid-forms">
+          <label>
+            <span>Days to plan</span>
+            <input id="daysInput" type="number" min="1" max="14" value="7" />
+          </label>
+          <label>
+            <span>No-repeat window (days)</span>
+            <input id="noRepeatInput" type="number" min="0" max="7" value="3" />
+          </label>
+          <fieldset class="meal-types">
+            <legend>Meals per day</legend>
+            <label><input type="checkbox" id="mpdBreakfast" checked /> Breakfast</label>
+            <label><input type="checkbox" id="mpdLunch" checked /> Lunch</label>
+            <label><input type="checkbox" id="mpdDinner" checked /> Dinner</label>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button id="generateBtn" class="btn primary">Generate Schedule</button>
+          <button id="clearScheduleBtn" class="btn">Clear Schedule</button>
+          <span class="spacer"></span>
+          <button id="exportCsvBtn" class="btn">Export CSV</button>
+          <button id="exportJsonBtn" class="btn">Backup (JSON)</button>
+          <label class="btn file-btn">Restore (JSON)
+            <input id="importJsonInput" type="file" accept="application/json" />
+          </label>
+          <button id="printBtn" class="btn">Print</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="schedule-title">
+        <div class="panel-head">
+          <h2 id="schedule-title">Weekly Schedule</h2>
+          <small>Click a cell to edit. Use the lock to keep items during regeneration.</small>
+        </div>
+        <div class="table-wrap">
+          <table id="scheduleTable" class="schedule"></table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Data is saved locally in your browser. No account required.</small>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
