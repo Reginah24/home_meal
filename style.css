@@ -1,0 +1,62 @@
+:root{--bg:#0b0f14;--panel:#121821;--muted:#94a3b8;--text:#e2e8f0;--accent:#7c3aed;--accent-600:#6d28d9;--accent-700:#5b21b6;--ok:#10b981;--warn:#f59e0b;--danger:#ef4444;--chip:#1e293b}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:linear-gradient(180deg,#0b0f14 0%,#0f1621 100%) fixed;color:var(--text);}
+.container{max-width:1100px;margin-inline:auto;padding:16px}
+.app-header{padding:18px 16px;border-bottom:1px solid #243041;background:rgba(18,24,33,.6);backdrop-filter:blur(6px)}
+.app-header h1{margin:0 0 6px 0;font-size:24px}
+.app-header p{margin:0;color:var(--muted)}
+.app-footer{padding:16px;color:var(--muted);text-align:center}
+
+.panel{background:var(--panel);border:1px solid #1e2733;border-radius:12px;margin:16px 0;overflow:hidden}
+.panel-head{padding:14px 16px;border-bottom:1px solid #1e2733;display:flex;align-items:baseline;gap:10px}
+.panel-head h2{margin:0;font-size:18px}
+.panel-head small{color:var(--muted)}
+
+.grid-forms{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding:14px 16px}
+label>span{display:block;margin-bottom:6px;color:var(--muted);font-size:13px}
+input[type="text"],input[type="number"],select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #223042;background:#0c121a;color:var(--text);}
+input[type="number"]{appearance:textfield}
+input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{appearance:none;margin:0}
+
+fieldset{border:1px dashed #223042;border-radius:10px;padding:10px 12px}
+legend{padding:0 6px;color:var(--muted)}
+.meal-types label{display:inline-flex;gap:8px;margin-right:14px;align-items:center}
+
+.actions{padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+.btn{border:1px solid #2a384b;background:#0f1621;color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer}
+.btn:hover{background:#121b28}
+.btn.primary{background:var(--accent);border-color:var(--accent-700)}
+.btn.primary:hover{background:var(--accent-600)}
+.btn.file-btn{position:relative;overflow:hidden}
+.btn.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+.chips{padding:0 16px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--chip);color:#cbd5e1;border:1px solid #334155;padding:8px 10px;border-radius:999px;font-size:13px}
+.chip .meta{opacity:.8}
+.chip button{background:transparent;border:none;color:#cbd5e1;cursor:pointer}
+.chip button:hover{color:#fff}
+.muted{color:var(--muted)}
+
+.table-wrap{overflow:auto}
+table.schedule{width:100%;border-collapse:separate;border-spacing:0}
+table.schedule th,table.schedule td{border-bottom:1px solid #1e2733;border-right:1px solid #1e2733;padding:12px;vertical-align:top}
+table.schedule th:first-child,table.schedule td:first-child{border-left:1px solid #1e2733}
+table.schedule tr:first-child th{border-top:1px solid #1e2733}
+table.schedule th{position:sticky;top:0;background:rgba(18,24,33,.9);backdrop-filter:blur(6px);z-index:1}
+table.schedule td .cell-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+table.schedule td .cell-actions{display:flex;gap:8px}
+table.schedule td .name{font-weight:600}
+table.schedule td .category{color:var(--muted);font-size:12px}
+table.schedule td .lock{background:transparent;border:1px solid #334155;color:#cbd5e1;border-radius:8px;padding:6px 8px;cursor:pointer}
+table.schedule td .lock.locked{border-color:var(--ok);color:var(--ok)}
+table.schedule td .edit{background:transparent;border:1px solid #334155;color:#cbd5e1;border-radius:8px;padding:6px 8px;cursor:pointer}
+table.schedule td select{width:100%;margin-top:6px;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#0c121a;color:#e2e8f0}
+
+@media print{
+  .app-header,.panel-head small,.actions,.app-footer{display:none}
+  body{background:#fff;color:#000}
+  .panel{border:none}
+  table.schedule th{position:static;background:#fff}
+}
